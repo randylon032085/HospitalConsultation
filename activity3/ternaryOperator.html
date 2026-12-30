@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="output"></div>
+    <script>
+      // Ternary operator example
+      const outputDiv = document.getElementById("output");
+      outputDiv.innerHTML += `Ternary operator`;
+
+      let employee = {
+        name: "Mark",
+        salary: 45000,
+        yearsOfExperience: 2,
+        performanceRating: 4,
+        isPresent: true,
+      };
+
+      //   for (key in employee) {
+      //     outputDiv.innerHTML += `<p>${key}: ${employee[key]}</p>`;
+      //   }
+
+      let performanceLevel = employee.performanceRating;
+      let performanceMessage = `${
+        performanceLevel === 5
+          ? "Outstanding"
+          : performanceLevel === 4
+            ? "Excellent"
+            : performanceLevel === 3
+              ? "Good"
+              : performanceLevel === 2
+                ? "Needs Improvement"
+                : performanceLevel === 1
+                  ? "Poor"
+                  : "Invalid rating"
+      }`;
+
+      let elbilityStatus =
+        employee.yearsOfExperience >= 3 ? "Eligible" : "Not Eligible";
+
+      let serviceStatus =
+        employee.yearsOfExperience >= 3
+          ? "Eligible for long-service recognition"
+          : "Not Eligible";
+
+      let bonusPercentage =
+        employee.performanceRating === 5 && employee.yearsOfExperience >= 3
+          ? "Outstanding = 20%"
+          : employee.performanceRating === 4 && employee.yearsOfExperience >= 3
+            ? "Excellent = 15%"
+            : employee.performanceRating === 3 &&
+                employee.yearsOfExperience >= 3
+              ? "Good = 10%"
+              : "Other Ratings = 0%";
+
+      let bonusAmount =
+        employee.performanceRating === 5 && employee.yearsOfExperience >= 3
+          ? employee.salary * 0.2
+          : employee.performanceRating === 4 && employee.yearsOfExperience >= 3
+            ? employee.salary * 0.15
+            : employee.performanceRating === 3 &&
+                employee.yearsOfExperience >= 3
+              ? employee.salary * 0.1
+              : employee.performanceRating < 3 || employee.yearsOfExperience < 3
+                ? 0
+                : 0;
+
+      outputDiv.innerHTML += `<p>Performance Evaluation</p>`;
+      outputDiv.innerHTML += `<p>Name: ${employee.name}</p>`;
+      outputDiv.innerHTML += `<p>Performance Level: ${performanceMessage}</p>`;
+      outputDiv.innerHTML += `<p>Bonus Eligibility: ${elbilityStatus}</p>`;
+      outputDiv.innerHTML += `<p>${bonusPercentage}</p>`;
+      outputDiv.innerHTML += `<p>Bonus Amount: ₱${bonusAmount}</p>`;
+
+      outputDiv.innerHTML += `<p> ${serviceStatus}</p>`;
+
+      let color = "green";
+      let favColor = `${color === "red" ? "Red is my favorite color!" : color === "blue" ? "Blue is my favorite color!" : "None of the above colors is my favorite."}`;
+      console.log(`Color: ${color}`);
+      console.log(`Favorite color: ${favColor}`);
+    </script>
+  </body>
+</html>

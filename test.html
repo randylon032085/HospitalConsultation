@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input id="in_item" placeholder="Enter an item" />
+    <button onclick="deleteItem()">Delete Item</button>
+    <div id="div_itemList"></div>
+    <script>
+      const items = ["a", "b", "c", "d"];
+      var in_item = document.getElementById("in_item");
+      var in_dvList = document.getElementById("div_itemList");
+
+      render();
+
+      function render() {
+        in_dvList.innerHTML = `
+          ${items.map((x, i) => {
+            return `${x} at index ${i}`;
+          })}
+        `;
+      }
+
+      function deleteItem() {
+        const index = items.indexOf(in_item.value);
+        if (index > -1) {
+          items.splice(index, 1);
+          render();
+        }
+      }
+    </script>
+  </body>
+</html>

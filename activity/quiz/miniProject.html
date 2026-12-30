@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Information System</title>
+  </head>
+  <body>
+    <script>
+      let firstName = "Joey";
+      let lastName = "Mar";
+      let age = "20";
+      let gender = "Male";
+      let studentId = 1234;
+      let course = "ComSci";
+      let yearLevel = 1;
+      let isEnrolled = true;
+      let isScholar = false;
+      let grade = 80;
+      let email = "joey@gmail.com";
+      let phone = "123456789";
+      let address = "Calooca ";
+      let subjects = ["algebra", "advance programming", "css"];
+      let hobbies = ["soccer", "basketball", "lulu"];
+      let birthDate = new Date("1990-03-20");
+
+      const studentInfo = {
+        firstName: firstName,
+        lastName: lastName,
+        age: age,
+        gender: gender,
+        studentId: studentId,
+        course: course,
+        yearLevel: yearLevel,
+        isEnrolled: isEnrolled,
+        isScholar: isScholar,
+        grade: null,
+        email: email,
+        phone: phone,
+        address: address,
+        subjects: subjects,
+        hobbies: hobbies,
+        birthDate: birthDate,
+      };
+
+      console.log("Student Info");
+      console.log("============");
+      console.log(`Firstname: ${studentInfo.firstName}`);
+      console.log(`Lastname: ${studentInfo.lastName}`);
+      console.log(`Age: ${studentInfo.age}`);
+      console.log(`Gender: ${studentInfo.gender}`);
+      console.log(`StudentId: ${studentInfo.studentId}`);
+      console.log(`YearLevel: ${studentInfo.yearLevel}`);
+      console.log(`Grade: ${studentInfo.grade}`);
+      console.log(`Verified is enrolled: ${studentInfo.isEnrolled}`);
+      console.log(`Email: ${studentInfo.email}`);
+      console.log(`Scholar: ${studentInfo.isScholar}`);
+      console.log(`Address: ${studentInfo.address}`);
+      console.log(`Subjects: ${studentInfo.subjects}`);
+
+      console.log(`Birthdate: ${studentInfo.birthDate}`);
+      console.log(typeof firstName);
+      console.log(typeof lastName);
+      console.log(typeof age);
+      console.log(typeof gender);
+      console.log(typeof studentId);
+      console.log(typeof yearLevel);
+      console.log(typeof isEnrolled);
+      console.log(typeof isScholar);
+      console.log(typeof grade);
+      console.log(typeof email);
+      console.log(typeof subjects);
+      console.log(typeof birthDate);
+    </script>
+  </body>
+</html>

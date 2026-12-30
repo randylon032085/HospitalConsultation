@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!--  -->
+    <input id="in_item" placeholder="Enter an item" />
+    <button onclick="addItem()">Add Item</button>
+    <div id="dv_itemList"></div>
+    <!-- Scripts -->
+    <script>
+      //Render
+      function render() {
+        dv_itemList.innerHTML = items
+
+          .map((item) => {
+            return `${item} <input type="checkbox"/> <button onClick="deleteItem()">Delete</button><br>`;
+          })
+          .join("");
+        console.log(items);
+        in_item.value = "";
+      }
+      // Linking
+      var in_item = document.getElementById("in_item");
+      var dv_itemList = document.getElementById("dv_itemList");
+      const items = [];
+      function addItem() {
+        items.push(in_item.value);
+        render();
+      }
+      function deleteItem() {
+        alert("Deleted");
+      }
+    </script>
+  </body>
+</html>

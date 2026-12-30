@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="in_number" placeholder="Enter a number" />
+    <button onclick="addNumber()">Add Number</button>
+    <button onclick="clearList()">Clear List</button>
+    <div id="dv_numberList"></div>
+    <input type="text" id="in_specificNumber" placeholder="Search numbers" />
+    <button onclick="deleteSpecificNumber()">Delete Specific Number</button>
+
+    <script>
+      const numbers = [];
+      var in_number = document.getElementById("in_number");
+      var in_specificNumber = document.getElementById("in_specificNumber");
+      var numberList = document.getElementById("dv_numberList");
+
+      function addNumber() {
+        numbers.push(in_number.value);
+        dv_numberList.innerHTML = numbers;
+        in_number.value = "";
+      }
+
+      function clearList() {
+        numbers.length = 0;
+        dv_numberList.innerHTML = "";
+      }
+
+      function deleteSpecificNumber() {
+        const index = numbers.indexOf(in_specificNumber.value);
+        if (index !== -1) {
+          numbers.splice(index, 1);
+          dv_numberList.innerHTML = numbers;
+          in_specificNumber.value = "";
+        }
+      }
+    </script>
+  </body>
+</html>
