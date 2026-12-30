@@ -19,17 +19,44 @@ function consultation(medicine, medicinePrice, labCost) {
       : totalCost;
 
   if (medicinePrice < 0 || labCost < 0) {
-    console.log(
-      `Patient Name: ${this.name}\nConsultation fee: ${this.consultationFee}\nDiscout: ${insurancePercent}%\nTotal Discount: ${finalConslutationFee}\n\nMedicine: ${medicine}\nMedicine Price: ${medPrice}\n\nLaboratory: ${labcostDetails}\n\n\n--------------------------\nTotal Cost: ${totalCostMessage}\n--------------------------\n\n`,
-    );
+    const message = `\nPatient Name: ${this.name}
+      Consultation fee: ${this.consultationFee}
+      Discout: ${insurancePercent}%
+      Total Discount: ${finalConslutationFee}
+
+      Medicine: ${medicine}
+      Medicine Price: ${medPrice}
+
+      Laboratory: ${labcostDetails}
+     --------------------------------------------
+      Total Cost: ${totalCostMessage}
+     --------------------------------------------`
+      .trim()
+      .replace(/^[ \t]+/gm, "");
+
+    console.log(message);
     return;
   }
-  console.log(
-    `Patient Name: ${this.name}\nConsultation fee: ${this.consultationFee}\nDiscout: ${insurancePercent}%\nTotal Discount: ${finalConslutationFee}\n\nMedicine: ${medicine}\nMedicine Price: ${medPrice}\n\nLaboratory: ${labcostDetails}\n\n\n--------------------------\nTotal Cost: ${totalCostMessage}\n--------------------------\n\n`,
-  );
+  const message = `\nPatient Name: ${this.name}
+    Consultation fee: ${this.consultationFee}
+    Discout: ${insurancePercent}%
+    Total Discount: ${finalConslutationFee}
+
+    Medicine: ${medicine}
+    Medicine Price: ${medPrice}
+    
+    Laboratory: ${labcostDetails}
+    
+   ---------------------------------------------
+    Total Cost: ${totalCostMessage} 
+   ---------------------------------------------`
+    .trim()
+    .replace(/^[ \t]+/gm, "");
+
+  console.log(message);
 }
 
-consultation.call(patient1, "Penicilin", -10, 300);
+consultation.call(patient1, "Penicilin", 20, 300);
 consultation.apply(patient2, ["Amoxicilin", 85, -10]);
 const patientConsultation = consultation.bind(patient3);
 patientConsultation("Viagra", 60, 1000);
