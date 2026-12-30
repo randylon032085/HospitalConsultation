@@ -56,8 +56,6 @@ function performanceAttendande(score, attendance) {
     bonusAmount = basicSalary * 0.05;
     basiclSlaryWithBonus = bonusAmount + basicSalary;
 
-    bonusAmount = basicSalary * 0.1;
-    basiclSlaryWithBonus = bonusAmount + basicSalary;
     const message = `
           ______________________________________
 
@@ -94,9 +92,9 @@ function performanceAttendande(score, attendance) {
   }
 }
 
-performanceAttendande.call(employee1, 85, Math.round(75));
+performanceAttendande.call(employee1, 75, Math.round(90));
 
-performanceAttendande.apply(employee2, [91, Math.round(90)]);
+performanceAttendande.apply(employee2, [79, Math.round(88.99)]);
 
 const employeePerformance = performanceAttendande.bind(employee3);
 employeePerformance(90, Math.round(0));
