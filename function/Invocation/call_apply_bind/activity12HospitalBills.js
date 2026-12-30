@@ -31,6 +31,7 @@ function consultation(medicine, medicinePrice, labCost) {
      --------------------------------------------
       Total Cost: ${totalCostMessage}
      --------------------------------------------`
+
       .trim()
       .replace(/^[ \t]+/gm, "");
 
